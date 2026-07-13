@@ -200,6 +200,15 @@
     position:relative;min-height:240px;display:flex;align-items:center;justify-content:center;
     background:var(--grad-primary);overflow:hidden;
   }
+  .svc-visual .svc-photo{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .6s var(--ease);
+  }
+  .svc-row:hover .svc-visual .svc-photo{transform:scale(1.06);}
+  .svc-visual .svc-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(10,26,53,.72) 0%,rgba(29,99,237,.42) 100%);
+  }
   .svc-visual svg{position:relative;z-index:1;width:62%;max-width:210px;}
   .svc-visual .blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.08);}
   .svc-visual .b1{width:220px;height:220px;top:-60px;right:-60px;}
@@ -211,11 +220,13 @@
   .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
   .why-visual{position:relative;}
   .why-visual .big{
-    background:var(--grad-primary);border-radius:24px;padding:56px 44px;color:#fff;
-    box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+    background:var(--grad-primary);border-radius:24px;padding:56px 44px;color:#fff;min-height:340px;
+    box-shadow:var(--shadow-lg);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
   }
-  .why-visual .big::before{content:'';position:absolute;top:-70px;right:-70px;width:230px;height:230px;border-radius:50%;background:rgba(56,189,248,.18);}
-  .why-visual .big::after{content:'';position:absolute;bottom:-90px;left:-50px;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.06);}
+  .why-visual .big .big-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+  .why-visual .big .big-tint{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(10,26,53,.35) 0%,rgba(10,26,53,.92) 88%);}
+  .why-visual .big::before{content:'';position:absolute;top:-70px;right:-70px;width:230px;height:230px;border-radius:50%;background:rgba(56,189,248,.18);z-index:0;}
+  .why-visual .big::after{content:'';position:absolute;bottom:-90px;left:-50px;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.06);z-index:0;}
   .why-visual .big h3{color:#fff;font-size:2rem;margin-bottom:10px;position:relative;z-index:1;}
   .why-visual .big p{color:#c3d2f0;font-size:.98rem;position:relative;z-index:1;}
   .float-chip{
@@ -570,17 +581,9 @@
           <a class="svc-link" href="#contact">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
         <div class="svc-visual">
+          <img class="svc-photo" src="images/Parmenent_Placement.jpeg" alt="Team welcoming a new permanent hire in a meeting room">
+          <div class="svc-overlay"></div>
           <div class="dotgrid"></div><div class="blob b1"></div><div class="blob b2"></div>
-          <svg viewBox="0 0 200 160" fill="none">
-            <circle cx="70" cy="60" r="26" fill="#fff" opacity=".95"/>
-            <circle cx="70" cy="60" r="26" fill="none" stroke="#38bdf8" stroke-width="3"/>
-            <circle cx="140" cy="60" r="26" fill="#fff" opacity=".85"/>
-            <circle cx="140" cy="60" r="26" fill="none" stroke="#38bdf8" stroke-width="3"/>
-            <path d="M96 60h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-            <path d="M104 52l10 8-10 8" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <rect x="40" y="110" width="120" height="14" rx="7" fill="#fff" opacity=".25"/>
-            <rect x="60" y="132" width="80" height="10" rx="5" fill="#fff" opacity=".18"/>
-          </svg>
         </div>
       </div>
 
@@ -594,17 +597,9 @@
           <a class="svc-link" href="#contact">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
         <div class="svc-visual">
+          <img class="svc-photo" src="images/Contract_Staffing.jpeg" alt="Remote contractor working flexibly from a laptop">
+          <div class="svc-overlay"></div>
           <div class="dotgrid"></div><div class="blob b1"></div><div class="blob b2"></div>
-          <svg viewBox="0 0 200 160" fill="none">
-            <rect x="48" y="34" width="104" height="94" rx="12" fill="#fff" opacity=".95"/>
-            <rect x="48" y="34" width="104" height="26" rx="12" fill="#38bdf8"/>
-            <circle cx="70" cy="47" r="5" fill="#fff"/><circle cx="86" cy="47" r="5" fill="#fff"/>
-            <rect x="64" y="76" width="24" height="24" rx="5" fill="#dbeafe"/>
-            <rect x="94" y="76" width="24" height="24" rx="5" fill="#dbeafe"/>
-            <rect x="124" y="76" width="14" height="24" rx="5" fill="#93c5fd"/>
-            <path d="M70 88l4 4 8-9" stroke="#1d63ed" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <rect x="64" y="108" width="74" height="8" rx="4" fill="#dbeafe"/>
-          </svg>
         </div>
       </div>
 
@@ -618,16 +613,9 @@
           <a class="svc-link" href="#contact">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
         <div class="svc-visual">
+          <img class="svc-photo" src="images/IT_consulting.jpeg" alt="Consultant reviewing analytics dashboard with a client">
+          <div class="svc-overlay"></div>
           <div class="dotgrid"></div><div class="blob b1"></div><div class="blob b2"></div>
-          <svg viewBox="0 0 200 160" fill="none">
-            <rect x="40" y="30" width="120" height="90" rx="10" fill="#fff" opacity=".12"/>
-            <rect x="52" y="80" width="16" height="30" rx="3" fill="#fff" opacity=".9"/>
-            <rect x="76" y="62" width="16" height="48" rx="3" fill="#93c5fd"/>
-            <rect x="100" y="44" width="16" height="66" rx="3" fill="#fff" opacity=".9"/>
-            <rect x="124" y="70" width="16" height="40" rx="3" fill="#38bdf8"/>
-            <path d="M50 56l24-14 22 10 30-20" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".8"/>
-            <circle cx="126" cy="32" r="6" fill="#fff"/>
-          </svg>
         </div>
       </div>
 
@@ -641,14 +629,9 @@
           <a class="svc-link" href="#contact">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
         <div class="svc-visual">
+          <img class="svc-photo" src="images/Managed_Solutions.jpeg" alt="IT team monitoring managed infrastructure in a server room">
+          <div class="svc-overlay"></div>
           <div class="dotgrid"></div><div class="blob b1"></div><div class="blob b2"></div>
-          <svg viewBox="0 0 200 160" fill="none">
-            <path d="M100 26l40 14v28c0 30-17 48-40 58-23-10-40-28-40-58V40z" fill="#fff" opacity=".95"/>
-            <path d="M100 26l40 14v28c0 30-17 48-40 58-23-10-40-28-40-58V40z" fill="none" stroke="#38bdf8" stroke-width="3"/>
-            <circle cx="100" cy="78" r="16" fill="#dbeafe"/>
-            <path d="M100 68v6M100 84v6M90 78h6M104 78h6M93 71l4 4M107 85l-4-4M107 71l-4 4M93 85l4-4" stroke="#1d63ed" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="100" cy="78" r="5" fill="#1d63ed"/>
-          </svg>
         </div>
       </div>
 
@@ -662,15 +645,9 @@
           <a class="svc-link" href="#contact">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
         <div class="svc-visual">
+          <img class="svc-photo" src="images/Networking.jpeg" alt="Abstract visualization of a connected network">
+          <div class="svc-overlay"></div>
           <div class="dotgrid"></div><div class="blob b1"></div><div class="blob b2"></div>
-          <svg viewBox="0 0 200 160" fill="none">
-            <circle cx="100" cy="40" r="10" fill="#fff"/>
-            <circle cx="52" cy="90" r="9" fill="#93c5fd"/>
-            <circle cx="148" cy="90" r="9" fill="#93c5fd"/>
-            <circle cx="70" cy="128" r="8" fill="#38bdf8"/>
-            <circle cx="130" cy="128" r="8" fill="#38bdf8"/>
-            <path d="M100 40L52 90M100 40l48 50M52 90l18 38M148 90l-18 38M52 90l96 0" stroke="#fff" stroke-width="2" opacity=".55"/>
-          </svg>
         </div>
       </div>
 
@@ -684,6 +661,8 @@
     <div class="why-grid">
       <div class="why-visual reveal">
         <div class="big">
+          <img class="big-photo" src="images/Team_Collaboration.jpeg" alt="Two colleagues collaborating on laptops in a modern office">
+          <div class="big-tint"></div>
           <h3>Why Brook Force?</h3>
           <p>Because hiring in technology is too important to leave to volume-driven recruiting. We match on fit — technical, cultural, and long-term.</p>
         </div>
